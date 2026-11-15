@@ -1,0 +1,21 @@
+# Day 1 - Ubuntu Linux Security Hardening
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+banaction = ufw
+banaction_allports = ufw
+ignoreself = true
+
+[sshd]
+enabled = false
+
+[nginx-botsearch]
+enabled = true
+backend = auto
+port    = http,https
+
+[nginx-bad-request]
+enabled = true
+backend = auto
+port    = http,https

@@ -1,0 +1,10 @@
+# Day 1 hardening - Lynis ACCT-9630
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/sudoers -p wa -k privilege
+-w /etc/sudoers.d/ -p wa -k privilege
+-w /etc/nginx/ -p wa -k nginx_config
+-w /etc/fail2ban/ -p wa -k fail2ban_config
+-w /etc/ufw/ -p wa -k firewall_config
+-w /etc/sysctl.d/ -p wa -k sysctl_config

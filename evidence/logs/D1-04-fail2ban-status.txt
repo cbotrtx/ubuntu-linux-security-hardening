@@ -1,0 +1,21 @@
+Status
+|- Number of jail:	2
+`- Jail list:	nginx-bad-request, nginx-botsearch
+Status for the jail: nginx-botsearch
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- File list:	/var/log/nginx/error.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:	
+Status for the jail: nginx-bad-request
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- File list:	/var/log/nginx/access.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:	

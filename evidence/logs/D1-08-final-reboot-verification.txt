@@ -1,0 +1,33 @@
+== Boot time: 2026-11-16 01:53:21
+== NGINX
+active
+enabled
+LISTEN 0      511        127.0.0.1:80         0.0.0.0:*   
+LISTEN 0      511            [::1]:80            [::]:*   
+== Apache2
+inactive
+disabled
+== UFW
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+== Fail2ban
+Status
+|- Number of jail:	2
+`- Jail list:	nginx-bad-request, nginx-botsearch
+== auditd
+active
+rules loaded: 9
+== Blocked protocols
+none loaded
+== sysctl
+fs.protected_fifos = 2
+fs.suid_dumpable = 0
+kernel.kptr_restrict = 2
+net.core.bpf_jit_harden = 2
+net.ipv4.conf.all.log_martians = 1
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.ip_forward = 1
+== HTTP on loopback
+200

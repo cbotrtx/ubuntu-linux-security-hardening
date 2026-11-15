@@ -1,0 +1,6 @@
+# Raw Lynis reports contain full host details - never publish
+*.dat
+# Backups and editor junk
+*.bak
+*.tar.gz
+*~
