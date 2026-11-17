@@ -200,3 +200,7 @@ Evidence is redacted: hostname, username, private IPs, MAC and link-local addres
 
 ## License
 MIT, see [LICENSE](LICENSE).
+
+## Update (2026-11-17)
+
+Project 2 (nginx-secure-reverse-proxy-lab) replaced the NGINX default site with a default-deny catch-all. A request to the bare loopback IP is now dropped (status 444), so `scripts/verify-hardening.sh` prints `000` for the loopback HTTP check instead of `200`. This is the expected, more secure result. NGINX is still active, enabled and bound to loopback only.

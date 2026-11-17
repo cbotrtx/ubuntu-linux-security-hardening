@@ -9,4 +9,4 @@ echo "== Fail2ban"; fail2ban-client status
 echo "== auditd";   systemctl is-active auditd; echo "rules loaded: $(auditctl -l | wc -l)"
 echo "== Blocked protocols"; lsmod | grep -E '^(dccp|sctp|rds|tipc)' || echo "none loaded"
 echo "== sysctl";   sysctl fs.protected_fifos fs.suid_dumpable kernel.kptr_restrict net.core.bpf_jit_harden net.ipv4.conf.all.log_martians net.ipv4.conf.all.send_redirects net.ipv4.ip_forward
-echo "== HTTP on loopback"; curl -s -o /dev/null -w '%{http_code}\n' 127.0.0.1
+echo "== HTTP on bare 127.0.0.1 (200 = Project 1 default site, 000 = dropped by Project 2 catch-all)"; curl -s -o /dev/null -w '%{http_code}\n' 127.0.0.1
