@@ -204,3 +204,9 @@ MIT, see [LICENSE](LICENSE).
 ## Update (2026-11-17)
 
 Project 2 (nginx-secure-reverse-proxy-lab) replaced the NGINX default site with a default-deny catch-all. A request to the bare loopback IP is now dropped (status 444), so `scripts/verify-hardening.sh` prints `000` for the loopback HTTP check instead of `200`. This is the expected, more secure result. NGINX is still active, enabled and bound to loopback only.
+
+## Update (2026-11-29): Fail2ban now bans with nftables
+
+On Day 5 (intrusion-detection-auto-blocking, finding D5-F01) I tested these jails from the attacker's side. A ban made through UFW never blocked traffic arriving on the loopback interface: UFW's before.rules accept everything on `lo` before the user rules where Fail2ban inserts its REJECT. Fail2ban and UFW both listed the ban, yet the "attacker" (127.0.0.2) still got HTTP 200.
+
+`banaction` and `banaction_allports` in `configs/fail2ban/jail.local` are now `nftables`. Fail2ban's nftables action uses its own chain at input priority -1, which runs before UFW, so bans block on every interface. Verified: banned address 000, operator 200, also after reboot. UFW remains the host firewall; only Fail2ban's enforcement moved.

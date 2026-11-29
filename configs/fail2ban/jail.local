@@ -3,8 +3,8 @@
 bantime  = 1h
 findtime = 10m
 maxretry = 5
-banaction = ufw
-banaction_allports = ufw
+banaction = nftables
+banaction_allports = nftables[type=allports]
 ignoreself = true
 
 [sshd]
